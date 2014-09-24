@@ -1,6 +1,6 @@
 # Welcome to the Alchemy wiki!
 
-## What Network Alchemy?
+## What is Network Alchemy?
 A portable C++ framework that robustly processes network messages and structured data. 
 
 This is an open source project that encourages feedback and contributions by others that want to participate. Our primary goal is to build tools to make life of a network software engineer easier. However, Alchemy is capable of much more, even in this early stage of development.
@@ -13,7 +13,7 @@ Alchemy is the re-imagined and development of a separate project that was solely
 With the help of the feedback, and witnessing how the original concept was used, I envisioned suite of independent tools that could be combined to help simplify network data processing. Rather than continuing with the naming scheme of Mythical Roman Gods, I liked the thought of using the names of chemical elements. This library is built upon a core of C++ Template Meta-Programming, which is still considered by many to be a bit raw and mystical. Hence the name, _Alchemy_.
 
 ## Pb (Lead)
-How boring. Do not be so quick to judge. Pb contains the template meta-programming utilities that much of Alchemy will be built upon. One of the ultimate goals of alchemists was to find a way to convert Lead into Gold and Silver. Then the metaphor breaks down. 
+How boring. Do not be so quick to judge. Pb contains the template meta-programming utilities that much of Alchemy will be built upon. One of the ultimate goals of alchemists was to find a way to convert Lead into Gold and Silver. After that... the metaphor breaks down. However, it has provided the foundation for which all other tools in Alchemy are built upon. 
 
 Core meta-programming utilities that are not provided by the C++ Standard Library TR1 will be accessible through Pb.
 
