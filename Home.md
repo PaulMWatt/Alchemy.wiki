@@ -5,7 +5,9 @@ A portable C++ framework that robustly processes network messages and structured
 
 This is an open source project that encourages feedback and contributions by others that want to participate. Our primary goal is to build tools to make life of a network software engineer easier. However, Alchemy is capable of much more, even in this early stage of development.
 
-This framework is written in C++ and requires a solid C++98 compiler with the TR1 extensions. Alchemy is organized as a series of small tools and libraries. The core components of Alchemy are Mercury (Hg) and Lead (Pb). These two library components will most likely be required dependencies for future libraries. However, the general design goal is to create additional components that are independent of each other, and only require the C++ Standard Library TR1. 
+The original framework with core Hg and Carbon functionality is written in C++ and requires a solid C++98 compiler with the TR1 extensions. However, I have converted current development to modern C++ in order to take advantage of many of the new features provided by the language. Two of the most compelling features are variadic templates and move semantics. A 25% increase in performance was realized by the library with the conversion to modern C++. 
+
+I will continue to maintain and fix defects that are discovered in the classic C++ implementation, however, most new features will only appear on the master branch, which uses modern C++.
 
 ## What's Up With the Theme?
 Alchemy is the re-imagined and development of a separate project that was solely focused on the processing of network messages. I named that project _Mercury, Messenger of the Gods_. I only had a brief amount of time to develop that concept and it's features were minimal. However, I received a great amount of feedback regarding Mercury. 
@@ -13,7 +15,7 @@ Alchemy is the re-imagined and development of a separate project that was solely
 With the help of the feedback, and witnessing how the original concept was used, I envisioned suite of independent tools that could be combined to help simplify network data processing. Rather than continuing with the naming scheme of Mythical Roman Gods, I liked the thought of using the names of chemical elements. This library is built upon a core of C++ Template Meta-Programming, which is still considered by many to be a bit raw and mystical. Hence the name, _Alchemy_.
 
 ## Pb (Lead)
-How boring. Do not be so quick to judge. Pb contains the template meta-programming utilities that much of Alchemy will be built upon. One of the ultimate goals of alchemists was to find a way to convert Lead into Gold and Silver. After that... the metaphor breaks down. However, it has provided the foundation for which all other tools in Alchemy are built upon. 
+Pb contains the basic type declarations template meta-programming utilities that much of Alchemy will be built upon. One of the ultimate goals of alchemists was to find a way to convert Lead into Gold and Silver. After that... the metaphor breaks down. However, it has provided the foundation for which all other tools in Alchemy are built upon. 
 
 Core meta-programming utilities that are not provided by the C++ Standard Library TR1 will be accessible through Pb.
 
@@ -31,16 +33,26 @@ Hg defines and processes portable structured data formats. Hg creates ABI consis
 * Bit-field manipulation is portable with Hg.
 * Messages with nested sub-structures are supported.
 * Sequences of elements of both fixed-size (arrays) and dynamically-sized (vectors) are supported.
+* Optional field members that are not guaranteed to be present when a message is received.
 
 Message structure definitions are created with the use of the MACROs in the list below. Refer to the appropriate MACROs documentation for details on correct usage:
 
-* HG_BEGIN_FORMAT(TYPE_LIST)
-* HG_DATUM(TYPE,NAME)
-* HG_ARRAY(TYPE,COUNT,NAME)
-* HG_DYNAMIC(TYPE,COUNT,NAME)
-* HG_ALLOCATOR(TYPE,ALLOCATOR,COUNT,NAME)
-* HG_END_FORMAT
+* ALCHEMY_STRUCT(STRUCT_NAME, DATUM...)
+* ALCHEMY_DATUM(TYPE,NAME)
+* ALCHEMY_ARRAY(TYPE,COUNT,NAME)
+* ALCHEMY_ALLOC(TYPE,COUNT,NAME)
+* ALCHEMY_ALLOC_EX(TYPE,ALLOCATOR,COUNT,NAME)
+* ALCHEMY_DATUM_OPT(TYPE,EXISTS,NAME)
+* ALCHEMY_ARRAY_OPT(TYPE,COUNT,EXISTS,NAME)
+* ALCHEMY_ALLOC_OPT(TYPE,COUNT,EXISTS,NAME)
+* ALCHEMY_ALLOC_EX_OPT(TYPE,ALLOCATOR,COUNT,EXISTS,NAME)
 
+## C (Carbon)
+Carbon provides C-linkable API generation facilities based upon the same Alchemy format definitions that are used to generate the Hg structures for C++.
+
+The preprocessor has been utilized to generate definitions that are compatible with C. A Mercury library can now be generated and configured to generate Carbon definitions as well. All of the power and speed of the Hg messages will be compiled into a library that exports C-linkable interfaces, as well as C-style structures to access the data.
+
+This library will allow any language that is capable of importing a C-library to take advantage of Hg message serialization support. More details will soon follow regarding documentation and usage examples.
 
 
 
